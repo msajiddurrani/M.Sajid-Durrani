@@ -1,8 +1,0 @@
-# https://msajiddurrani.vercel.app/robots.txt
-User-agent: *
-Allow: /
-
-Sitemap: https://msajiddurrani.vercel.app/sitemap.xml
-
-
-
