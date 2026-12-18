@@ -2,7 +2,7 @@
 export const projectLinks: Record<string, { github?: string; live?: string }> = {
   savyora: { github:'https://github.com/msajiddurrani/savyora', live:'https://savyora.vercel.app' },
   vangaurd: { github:'https://github.com/msajiddurrani/vangaurd-lab', live:'https://vangaurd-beta.vercel.app/' },
-  'sop-voice': { github:'https://github.com/msajiddurrani/SOP-FORGE', live:'https://ai-sop-forge.vercel.app' },
+  'sop-voice': { github:'https://github.com/msajiddurrani/SOP-FORGE' },
   'axiom-crm': { github:'https://github.com/msajiddurrani/axiom', live:'https://axiom-sable.vercel.app/' },
   creamy: { github:'https://github.com/msajiddurrani/creamy', live:'https://creamy-henna.vercel.app' },
 }

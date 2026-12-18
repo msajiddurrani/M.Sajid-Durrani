@@ -1,7 +1,9 @@
 export const identity = {
   fullName: 'Muhammad Sajid Durrani',
   shortName: 'M. Sajid Durrani',
-  role: 'Full-Stack AI Engineer & UI/UX Architect',
+  role: 'Full-Stack Developer & Applied AI Engineer',
+  email: 'sajiddurrani987@gmail.com',
+  availability: 'Available for freelance projects · Peshawar, Pakistan (PKT)',
   location: 'Peshawar, Khyber Pakhtunkhwa, Pakistan',
   githubOwner: 'msajiddurrani',
   year: '2026',
@@ -11,7 +13,7 @@ export const contact = [
   { label: 'Mail', url: 'mailto:sajiddurrani987@gmail.com' },
   { label: 'WhatsApp', url: 'https://wa.me/923199644343' },
   { label: 'GitHub', url: 'https://github.com/msajiddurrani' },
-  { label: 'LinkedIn', url: 'https://linkedin.com/in/sajiddurrani' },
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/sajiddurrani/' },
 ]
 
 export type Source = 'U' | 'G' | 'R'
@@ -21,6 +23,8 @@ export type Project = {
   name: string
   category: string
   context: string
+  demoNote?: string
+  liveLabel?: string
   architecture: string[]
   stack: { tech: string; source: Source }[]
 }
@@ -67,7 +71,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 'sop', name: 'SOP Forge — Enterprise Governance Work', category: 'Enterprise AI / SOP & HR governance / QA contribution',
+    id: 'sop', name: 'SOP Forge — Internal Policy Workflow', category: 'Applied AI / SOP & HR workflows / QA contribution',
     context: 'Internal policy workflows need evidence-grounded answers and tests for retrieval edge cases.',
     architecture: [
       'Supports evidence-grounded retrieval over SOP knowledge.',
@@ -139,7 +143,7 @@ export const capabilities: Capability[] = [
   {
     title: 'UI/UX / 3D / Interaction',
     summary: 'Visual systems, interaction design and motion that help people navigate complex products.',
-    primary: 'UI/UX architecture, visual design systems, matte dark-mode systems, typography, Three.js, interactive globes and data visualization, GSAP, transitions and motion hierarchy.',
+    primary: 'Interface design systems, matte dark-mode systems, typography, Three.js, interactive globes and data visualization, GSAP, transitions and motion hierarchy.',
   },
   {
     title: 'QA / DevOps',
@@ -153,18 +157,24 @@ export const capabilities: Capability[] = [
 export const experience = [
   {
     name: 'Zentrix Edge',
-    role: 'Co-Founder | Full-Stack Developer & AI Engineer',
-    description: 'Co-founded a software and AI engineering agency delivering full-stack applications, SaaS and AI-integrated software. I contribute to frontend architecture, UX systems and end-to-end delivery with Next.js, React, TypeScript and Python.',
+    role: 'Co-Founder | Full-Stack Developer & Applied AI Engineer',
+    period: '[ADD START MONTH/YEAR] – Present',
+    description: 'Co-founded a software agency delivering full-stack web apps, SaaS products and applied AI integrations with Next.js, React, TypeScript and Python.',
+    outcome: '[ADD OUTCOME]',
   },
   {
     name: 'Saylani Mass IT Training (SMIT)',
-    role: 'Full-Stack AI Engineer & UI/UX Architect',
-    description: 'Built and architected governance-oriented internal tools and RAG-backed AI workflows with modern frontend integration.',
+    role: 'Full-Stack Developer & Applied AI Engineer',
+    period: '[ADD START MONTH/YEAR] – [ADD END MONTH/YEAR]',
+    description: 'Built internal workflow tools and retrieval-backed AI features with modern React and TypeScript frontends.',
+    outcome: '[ADD OUTCOME]',
   },
   {
-    name: 'SOP Forge (Enterprise Workflow & HR Governance Platform)',
+    name: 'SOP Forge (Internal Workflow & Policy Platform)',
     role: 'Quality Assurance Officer & Test Administrator',
-    description: 'Collaborated on an enterprise SOP and governance system, focusing on testing, RAG edge cases and GitHub Actions CI.',
+    period: '[ADD START MONTH/YEAR] – [ADD END MONTH/YEAR]',
+    description: 'Collaborated on an internal SOP and policy workflow system, focusing on test coverage, RAG edge cases and GitHub Actions CI.',
+    outcome: '[ADD OUTCOME]',
   },
 ]
 

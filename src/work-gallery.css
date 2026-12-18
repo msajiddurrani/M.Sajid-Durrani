@@ -24,6 +24,7 @@
 .project-live { min-width:98px; border:1px solid var(--paper); color:var(--ink); background:var(--paper); }
 .project-live:disabled { color:#b9b7b2; background:transparent; border-color:#f2f0eb35; }
 .project-actions a:hover { border-color:var(--red); }
+.project-demo-note { margin-top:14px; max-width:47ch; padding:8px 12px; border-left:2px solid var(--red); background:#f2f0eb08; color:#d2d0ca; font-size:.6rem; line-height:1.55; letter-spacing:.02em; }
 .project-more { margin-top:17px; max-width:47ch; font-size:.76rem; color:#b9b7b2; }
 .project-more summary { min-height:30px; font-size:.54rem; }
 .project-more ul { margin:0; padding:8px 0 0 17px; line-height:1.6; }

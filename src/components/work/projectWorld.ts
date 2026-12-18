@@ -27,7 +27,7 @@ export function createProjectWorld(section:HTMLElement,canvas:HTMLCanvasElement)
     element.dataset.sceneReady='true'
     return {element,scene,camera,model,state,rect:element.getBoundingClientRect()}
   })
-  let frame=0,visible=false,disposed=false,lost=false,dirty=true,rectDirty=true,lastPaint=0,lastScroll=0,width=innerWidth,height=innerHeight,activeScenes=0
+  let frame=0,visible=false,disposed=false,lost=false,dirty=true,rectDirty=true,width=innerWidth,height=innerHeight,activeScenes=0
   const motion=matchMedia('(prefers-reduced-motion: reduce)')
   const media=gsap.matchMedia(section)
   media.add('(prefers-reduced-motion: no-preference)',()=>{
@@ -57,7 +57,8 @@ export function createProjectWorld(section:HTMLElement,canvas:HTMLCanvasElement)
       model.root.rotation.x=Math.sin(t*.27)*.025-state.pointerY*.04
       model.root.position.y=Math.sin(t*.65)*.045
       model.update(t)
-      camera.aspect=rect.width/rect.height;camera.updateProjectionMatrix()
+      const aspect=rect.width/rect.height
+      if(Math.abs(camera.aspect-aspect)>.001){camera.aspect=aspect;camera.updateProjectionMatrix()}
       renderer.setViewport(rect.left,height-rect.bottom,rect.width,rect.height)
       renderer.setScissor(Math.max(0,rect.left),Math.max(0,height-rect.bottom),Math.min(width,rect.right)-Math.max(0,rect.left),Math.min(height,rect.bottom)-Math.max(72,rect.top))
       renderer.render(scene,camera);count++
@@ -66,13 +67,12 @@ export function createProjectWorld(section:HTMLElement,canvas:HTMLCanvasElement)
     if(canvas.dataset.visibleScenes!==String(count))canvas.dataset.visibleScenes=String(count)
     const visibility=count?'visible':'hidden'
     if(canvas.style.visibility!==visibility)canvas.style.visibility=visibility
-    lastPaint=now;dirty=false
+    dirty=false
   }
   function tick(now:number) {
     frame=0
     if(disposed||lost||!visible||document.hidden)return
-    const interval=now-lastScroll<180?15:32
-    if(dirty||!motion.matches&&now-lastPaint>=interval)paint(now)
+    if(dirty||!motion.matches)paint(now)
     if(!motion.matches&&activeScenes>0||dirty)frame=requestAnimationFrame(tick)
     else canvas.dataset.running='false'
   }
@@ -80,7 +80,7 @@ export function createProjectWorld(section:HTMLElement,canvas:HTMLCanvasElement)
     dirty=true
     if(!frame&&visible&&!document.hidden&&!lost&&!disposed){canvas.dataset.running='true';frame=requestAnimationFrame(tick)}
   }
-  function scroll(){rectDirty=true;lastScroll=performance.now();wake()}
+  function scroll(){rectDirty=true;wake()}
   function layout(){rectDirty=true;ScrollTrigger.refresh();wake()}
   function resize(){
     width=innerWidth;height=innerHeight

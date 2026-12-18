@@ -203,9 +203,10 @@ test('approved identity and destinations, preserved data and accessibility', asy
   await expect(page).toHaveTitle(/Muhammad Sajid Durrani/)
   expect(await page.locator('a[href^="#"]').evaluateAll(links=>links.map(e=>e.getAttribute('href')!.slice(1)).filter(id=>!document.getElementById(id)))).toEqual([])
   expect(await page.locator('a[href]:not([href^="#"])').evaluateAll(links=>[...new Set(links.map(e=>e.getAttribute('href'))) ].sort())).toEqual([
-    'https://github.com/msajiddurrani','https://github.com/msajiddurrani/savyora','https://linkedin.com/in/sajiddurrani','mailto:sajiddurrani987@gmail.com','https://wa.me/923199644343','https://savyora.vercel.app',
+    '/resume.pdf',
+    'https://github.com/msajiddurrani','https://github.com/msajiddurrani/savyora','https://www.linkedin.com/in/sajiddurrani/','mailto:sajiddurrani987@gmail.com','https://wa.me/923199644343','https://savyora.vercel.app',
     'https://github.com/msajiddurrani/vangaurd-lab','https://vangaurd-beta.vercel.app/',
-    'https://github.com/msajiddurrani/SOP-FORGE','https://ai-sop-forge.vercel.app',
+    'https://github.com/msajiddurrani/SOP-FORGE',
     'https://github.com/msajiddurrani/axiom','https://axiom-sable.vercel.app/',
     'https://github.com/msajiddurrani/creamy','https://creamy-henna.vercel.app',
   ].sort())

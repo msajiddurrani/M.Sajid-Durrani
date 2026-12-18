@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 
-const magneticSelector='.project-actions a, .closing-cta, .about-links a, .closing-column a, .closing-bottom a, .masthead-nav a, .menu-toggle, .stack-filters button'
+const magneticSelector='.project-actions a, .closing-cta, .closing-resume, .about-links a, .closing-column a, .closing-bottom a, .masthead-nav a, .menu-toggle, .stack-filters button'
 const interactiveSelector='a, button, summary, input, textarea, select, [role="button"]'
 
 /** One event-driven cursor; no render loop or React state updates per pointer move. */
@@ -12,11 +12,12 @@ export function InteractionLayer() {
     const media=matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
     const x=gsap.quickSetter(element,'x','px')
     const y=gsap.quickSetter(element,'y','px')
-    let active:HTMLElement|null=null,visible=false
+    let active:HTMLElement|null=null,activeRect:DOMRect|null=null,visible=false
     function resetMagnet() {
       active?.style.removeProperty('--pointer-x')
       active?.style.removeProperty('--pointer-y')
       active=null
+      activeRect=null
     }
     function hide() {
       visible=false; element.dataset.visible='false'
@@ -33,12 +34,11 @@ export function InteractionLayer() {
       const target=event.target instanceof Element?event.target:null
       element.dataset.interactive=String(Boolean(target?.closest(interactiveSelector)))
       const button=target?.closest<HTMLElement>(magneticSelector)??null
-      if(button!==active) {resetMagnet();active=button}
-      if(active) {
+      if(button!==active) {resetMagnet();active=button;activeRect=active?.getBoundingClientRect()??null}
+      if(active&&activeRect) {
         active.classList.add('magnetic-target')
-        const rect=active.getBoundingClientRect()
-        active.style.setProperty('--pointer-x',Math.max(-7,Math.min(7,(event.clientX-rect.left-rect.width/2)*.12))+'px')
-        active.style.setProperty('--pointer-y',Math.max(-5,Math.min(5,(event.clientY-rect.top-rect.height/2)*.16))+'px')
+        active.style.setProperty('--pointer-x',Math.max(-7,Math.min(7,(event.clientX-activeRect.left-activeRect.width/2)*.12))+'px')
+        active.style.setProperty('--pointer-y',Math.max(-5,Math.min(5,(event.clientY-activeRect.top-activeRect.height/2)*.16))+'px')
       }
     }
     function key(event:KeyboardEvent) {if(event.key==='Tab')hide()}

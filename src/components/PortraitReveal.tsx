@@ -1,7 +1,9 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import type { PointerEvent } from 'react'
-import image1 from '../../public/assets/image1.png'
-import image2 from '../../public/assets/image2.png'
+import image1Large from '../assets/image1-1080.webp'
+import image1Small from '../assets/image1-640.webp'
+import image2Large from '../assets/image2-1080.webp'
+import image2Small from '../assets/image2-640.webp'
 import type { FluidReveal } from './hero/fluidReveal'
 
 export type PortraitRevealHandle = {
@@ -166,10 +168,10 @@ export const PortraitReveal = forwardRef<PortraitRevealHandle>(function Portrait
       >
         <span className="portrait-composite">
           <span className="portrait-layer portrait-bottom">
-            <img src={image2} width="1086" height="1448" alt="Muhammad Sajid Durrani with curly hair and a black turtleneck" decoding="async" draggable={false} />
+            <img src={image2Large} srcSet={`${image2Small} 640w, ${image2Large} 1080w`} sizes="(max-width: 700px) 100vw, 760px" width="1086" height="1448" alt="Muhammad Sajid Durrani with curly hair and a black turtleneck" decoding="async" draggable={false} />
           </span>
           <span className="portrait-layer portrait-top">
-            <img src={image1} {...{ fetchpriority: 'high' }} width="1122" height="1402" alt="Black stone portrait wearing VR goggles with red fissures" decoding="async" draggable={false} />
+            <img src={image1Large} srcSet={`${image1Small} 640w, ${image1Large} 1080w`} sizes="(max-width: 700px) 100vw, 760px" {...{ fetchpriority: 'high' }} width="1122" height="1402" alt="Black stone portrait wearing VR goggles with red fissures" decoding="async" draggable={false} />
           </span>
         </span>
       </button>

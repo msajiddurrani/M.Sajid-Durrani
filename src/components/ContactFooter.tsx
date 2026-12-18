@@ -56,6 +56,8 @@ export function ContactFooter() {
           <p className="eyebrow"><span>05</span> / Contact</p>
           <MotionHeading id="contact-title" first="LET’S BUILD" second="WHAT’S NEXT." className="motion-title-stacked" />
           <p className="mono closing-role">{identity.role}</p>
+          <p className="mono closing-availability">{identity.availability}</p>
+          <p className="mono closing-email"><a href={'mailto:' + identity.email}><span className="strike-text">{identity.email}</span></a></p>
         </div>
         <div className="closing-stage">
           <nav className="closing-column closing-explore section-entrance" aria-label="Explore portfolio">
@@ -70,6 +72,7 @@ export function ContactFooter() {
         </div>
         <div className="closing-action section-entrance">
           <a className="closing-cta mono" href={contact.find(({ label }) => label === 'WhatsApp')?.url} target="_blank" rel="noreferrer">Let’s talk on WhatsApp <span aria-hidden="true">↗</span></a>
+          <a className="closing-resume mono" href="/resume.pdf" download>Download Résumé <span aria-hidden="true">↓</span></a>
         </div>
         <div className="closing-bottom mono section-entrance">
           <span>© {identity.year} {identity.shortName}</span>

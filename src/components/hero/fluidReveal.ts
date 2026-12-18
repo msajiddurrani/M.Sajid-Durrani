@@ -84,6 +84,7 @@ export function createFluidReveal(frame:HTMLButtonElement, silhouette:string, sc
   let scroll=scrollProgress, scrollOwned=scrollProgress>.002
   let progress=scrollOwned?scroll:0,hover=0,spread=0,tapUntil=0, keyboard=false, subject=false
   let point:Point|null=null,visible=true,running=false,disposed=false,lost=false,last=performance.now(),lastPaint=0
+  let frameBounds=frame.getBoundingClientRect(),boundsDirty=true
   let impulseIndex=0,lastImpulse=-10,deadline=0
   let intro:gsap.core.Timeline|null=null
   const motion=matchMedia('(prefers-reduced-motion: reduce)')
@@ -102,9 +103,14 @@ export function createFluidReveal(frame:HTMLButtonElement, silhouette:string, sc
     impulses.set([x,y,now,strength],impulseIndex*4);impulseIndex=(impulseIndex+1)%4
     lastImpulse=now;deadline=performance.now()+2200;wake()
   }
+  function getBounds(){
+    if(boundsDirty){frameBounds=frame.getBoundingClientRect();boundsDirty=false}
+    return frameBounds
+  }
   function syncPointer(){
+    boundsDirty=true
     if(!point){subject=false;return}
-    const rect=frame.getBoundingClientRect()
+    const rect=getBounds()
     const x=(point.x-rect.left)/rect.width,y=(point.y-rect.top)/rect.height
     subject=x>=0&&x<=1&&y>=0&&y<=1
     if(subject){target.x=x;target.y=y}
@@ -116,7 +122,7 @@ export function createFluidReveal(frame:HTMLButtonElement, silhouette:string, sc
     gl!.uniform1f(uniforms.uProgress,progress)
     gl!.uniform2f(uniforms.uPointer,pointer.x,pointer.y)
     gl!.uniform2f(uniforms.uCursor,target.x,target.y)
-    const bounds=frame.getBoundingClientRect()
+    const bounds=getBounds()
     const radius=Math.min(innerWidth<680?fluidSettings.touchRadius:fluidSettings.hoverRadius,bounds.width*.26)
     gl!.uniform2f(uniforms.uRadius,radius/Math.max(1,bounds.width),radius/Math.max(1,bounds.height))
     gl!.uniform2f(uniforms.uVelocity,velocity.x,velocity.y)
@@ -152,7 +158,7 @@ export function createFluidReveal(frame:HTMLButtonElement, silhouette:string, sc
       const rect=frame.getBoundingClientRect()
       impulse(Math.max(.1,Math.min(.9,(point.x-rect.left)/rect.width)),.28,.18)
     }
-    if(now-lastPaint>=(innerWidth<680?31:15.3)){paint();lastPaint=now}
+    if(innerWidth>=680||now-lastPaint>=24){paint();lastPaint=now}
     const unsettled=Math.abs(desired-progress)>.0001 || Math.abs(hover-(subject||keyboard?1:0))>.001 || Math.abs(spread-(wet?1:0))>.0001
       || Math.hypot(velocity.x,velocity.y)>.001 || type.unsettled
     if(!entrancePending&&!intro?.isActive()&&!type.active&&!unsettled&&now>deadline){
@@ -166,6 +172,7 @@ export function createFluidReveal(frame:HTMLButtonElement, silhouette:string, sc
     canvas.width=Math.max(1,Math.round(frame.offsetWidth*dpr))
     canvas.height=Math.max(1,Math.round(frame.offsetHeight*dpr))
     gl!.viewport(0,0,canvas.width,canvas.height)
+    boundsDirty=true
     headlines.measure();paint();wake()
   }
   function track(event:PointerEvent){

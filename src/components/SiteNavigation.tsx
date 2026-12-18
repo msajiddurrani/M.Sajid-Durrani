@@ -98,6 +98,9 @@ export function SiteNavigation() {
               <span className="strike-text">{label}</span>
             </a>
           ))}
+          <a href="/resume.pdf" download onClick={() => setMenuOpen(false)}>
+            <span className="strike-text">Résumé</span>
+          </a>
         </nav>
       </div>
     </header>

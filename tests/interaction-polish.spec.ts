@@ -20,7 +20,7 @@ test('transparent signature favicon has no background and theme-aware strokes',a
 for(const width of [1440,390]){
  test('professional copy, separated Work intro and direct footer contacts at '+width,async({page})=>{
   await page.setViewportSize({width,height:900});await page.goto('/');await page.evaluate(()=>document.fonts.ready)
-  await expect(page.locator('.about-lead strong')).toHaveText(['M. Sajid Durrani','Full-Stack AI Engineer & UI/UX Architect','Zentrix Edge'])
+  await expect(page.locator('.about-lead strong')).toHaveText(['M. Sajid Durrani','Full-Stack Developer & Applied AI Engineer','Zentrix Edge'])
   const heading=page.locator('#work .chapter-heading'),intro=page.locator('.work-preface')
   const gap=await intro.evaluate(e=>e.getBoundingClientRect().top-e.previousElementSibling!.getBoundingClientRect().bottom)
   expect(gap).toBeGreaterThanOrEqual(20)

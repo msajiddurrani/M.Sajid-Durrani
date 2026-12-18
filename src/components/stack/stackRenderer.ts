@@ -43,8 +43,10 @@ export function createStackRenderer(arena: HTMLUListElement) {
 
   function paint() {
     if (disposed || lost || document.hidden) return
+    const poseById = new Map<string, BallPose>()
+    for (const pose of poses) poseById.set(pose.technology.id, pose)
     for (const [id, group] of objects) {
-      const pose = poses.find(p => p.technology.id === id)
+      const pose = poseById.get(id)
       group.visible = !!pose
       if (!pose) continue
       group.position.set(pose.x, height - pose.y, 0)

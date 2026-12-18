@@ -36,6 +36,9 @@ export function createHeadlineFluid(hero:HTMLElement) {
   return {
     measure,
     update(point:Point|null,time:number,dt:number) {
+      if(!point && lines.every(line=>line.glyphs.every(glyph=>glyph.x===0 && glyph.y===0))) {
+        return {active:false,unsettled:false}
+      }
       let active=false, unsettled=false
       for(const line of lines){
         const box=line.paragraph.getBoundingClientRect()

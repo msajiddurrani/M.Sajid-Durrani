@@ -13,7 +13,7 @@
 .about-manifesto span { color:var(--red-dark); }
 .about-bio { padding-top:0; }
 .discipline-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
-.craft-panel { position:relative; display:flex; flex-direction:column; padding:22px; border:1px solid var(--rule); background:linear-gradient(140deg,#fff5,transparent 55%),url('./assets/grain.svg'),var(--paper); box-shadow:0 7px 15px #11111007; overflow:hidden; }
+.craft-panel { position:relative; display:flex; flex-direction:column; padding:22px; border:1px solid var(--rule); background:linear-gradient(140deg,#fff5,transparent 55%),url('./assets/grain-tile.png'),var(--paper); box-shadow:0 7px 15px #11111007; overflow:hidden; }
 .craft-panel::after { content:""; position:absolute; top:0; right:0; width:21px; height:21px; background:linear-gradient(45deg,#11111018 50%,var(--paper) 50%); }
 .craft-meta { display:flex; justify-content:space-between; gap:10px; font-size:.58rem; color:var(--quiet); letter-spacing:.06em; }
 .craft-meta > span:first-child { color:var(--red-dark); }
@@ -51,16 +51,16 @@
 .project-context { max-width:36ch; color:var(--project-quiet); font-size:clamp(.9rem,1.3vw,1.12rem); line-height:1.6; }
 .project-object { position:relative; min-width:0; perspective:1000px; }
 .project-object-number { position:absolute; right:-.015em; top:50%; transform:translateY(-50%); font:400 clamp(130px,25vw,310px)/1 var(--display); letter-spacing:-.12em; color:transparent; -webkit-text-stroke:1px var(--project-rule); opacity:.7; }
-.project-object-plate { position:relative; width:100%; aspect-ratio:1.35; display:grid; place-items:center; padding:10px; border:1px solid var(--project-rule); border-radius:6px; background:linear-gradient(140deg,#f2f0eb0c,#11111008),url('./assets/grain.svg'),var(--figure-bg); box-shadow:12px 18px 0 -1px var(--project-paper),12px 18px 0 0 var(--project-rule),0 20px 45px #0002; transform:rotate(-5deg) rotateY(-9deg); }
+.project-object-plate { position:relative; width:100%; aspect-ratio:1.35; display:grid; place-items:center; padding:10px; border:1px solid var(--project-rule); border-radius:6px; background:linear-gradient(140deg,#f2f0eb0c,#11111008),url('./assets/grain-tile.png'),var(--figure-bg); box-shadow:12px 18px 0 -1px var(--project-paper),12px 18px 0 0 var(--project-rule),0 20px 45px #0002; transform:rotate(-5deg) rotateY(-9deg); }
 .project-object-plate .gallery-diagram { width:100%; margin:0; color:var(--project-ink); }
 .project-axiom .project-object-plate { transform:rotate(5deg) rotateY(-12deg); border-radius:50% 50% 8px 8px; }
 .project-sop .project-object-plate { transform:rotate(-3deg); border-radius:0; }
 .project-terra .project-object-plate { aspect-ratio:1; border-radius:50%; transform:rotate(-9deg); box-shadow:0 0 0 12px var(--project-paper),0 0 0 13px var(--project-rule); }
 .project-savyora .project-object-plate { transform:rotate(5deg) skewY(-3deg); border-radius:0; border-left:5px solid var(--red); }
-.project-material { position:absolute; z-index:-1; inset:0; pointer-events:none; background:url('./assets/grain.svg'),radial-gradient(ellipse at 82% 46%,#e74a3b0b,transparent 52%); }
-.project-dentora .project-material { background:url('./assets/grain.svg'),radial-gradient(circle,#11111015 .7px,transparent 1px) 0 0/18px 18px; mask-image:linear-gradient(90deg,transparent 20%,#000); }
-.project-sop .project-material { background:url('./assets/grain.svg'),repeating-linear-gradient(0deg,transparent 0 39px,#11111005 39px 40px); }
-.project-savyora .project-material { background:url('./assets/grain.svg'),repeating-linear-gradient(120deg,transparent 0 89px,#f2f0eb04 89px 90px); }
+.project-material { position:absolute; z-index:-1; inset:0; pointer-events:none; background:url('./assets/grain-tile.png'),radial-gradient(ellipse at 82% 46%,#e74a3b0b,transparent 52%); }
+.project-dentora .project-material { background:url('./assets/grain-tile.png'),radial-gradient(circle,#11111015 .7px,transparent 1px) 0 0/18px 18px; mask-image:linear-gradient(90deg,transparent 20%,#000); }
+.project-sop .project-material { background:url('./assets/grain-tile.png'),repeating-linear-gradient(0deg,transparent 0 39px,#11111005 39px 40px); }
+.project-savyora .project-material { background:url('./assets/grain-tile.png'),repeating-linear-gradient(120deg,transparent 0 89px,#f2f0eb04 89px 90px); }
 .project-card-bottom { display:flex; align-items:end; justify-content:space-between; gap:20px; border-top:1px solid var(--project-rule); padding-top:18px; }
 .project-notes { max-width:64%; }
 .project-notes > p { font-size:.8rem; line-height:1.4; color:var(--project-quiet); }

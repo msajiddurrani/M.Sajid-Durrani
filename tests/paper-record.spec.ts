@@ -40,14 +40,14 @@ test('career entry scrub reverses and reduced motion restores static records',as
   }
 })
 
-test('all five Live actions open their verified public destination',async({page,context})=>{
+test('active Live actions open their verified public destination',async({page,context})=>{
   await page.goto('/')
-  const urls=['https://savyora.vercel.app/','https://vangaurd-beta.vercel.app/','https://ai-sop-forge.vercel.app/','https://axiom-sable.vercel.app/','https://creamy-henna.vercel.app/']
+  const urls=['https://savyora.vercel.app/','https://vangaurd-beta.vercel.app/','https://axiom-sable.vercel.app/','https://creamy-henna.vercel.app/']
   // Public pages were also loaded separately; intercept here to keep UI checks deterministic.
   await context.route(url=>urls.includes(url.href),route=>route.fulfill({body:'Verified project destination'}))
   const links=page.locator('#work .project-live[href]')
-  await expect(links).toHaveCount(5)
-  for(let i=0;i<5;i++) {
+  await expect(links).toHaveCount(4)
+  for(let i=0;i<4;i++) {
     await links.nth(i).scrollIntoViewIfNeeded()
     const opened=context.waitForEvent('page')
     await links.nth(i).click()

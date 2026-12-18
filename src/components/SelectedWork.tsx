@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { featuredProjects } from '../data/featuredProjects'
-import { githubProfile, projectLinks } from '../data/projectLinks'
+import { projectLinks } from '../data/projectLinks'
 import { ScrollHeading } from './ui/ScrollHeading'
 import type { createProjectWorld } from './work/projectWorld'
 
@@ -47,9 +47,10 @@ export function SelectedWork() {
               <p className="project-note project-reveal">{project.architecture[0]}</p>
               <ul className="project-technologies mono project-reveal" aria-label="Project technologies">{project.stack.map(({tech})=><li key={tech}>{tech}</li>)}</ul>
               <div className="project-actions project-reveal">
-                <a className="project-visit mono" href={destination?.github??githubProfile} target="_blank" rel="noreferrer" title={destination?.github?'View project repository':'Browse M. Sajid Durrani’s GitHub profile'}><span className="strike-text">Visit GitHub</span> ↗</a>
-                {destination?.live?<a className="project-live mono" href={destination.live} target="_blank" rel="noreferrer">Live <span aria-hidden="true">↗</span></a>:<button className="project-live mono" type="button" disabled title="A verified public live URL has not been provided">Live <span className="live-unavailable">Unavailable</span></button>}
+                {destination?.github && <a className="project-visit mono" href={destination.github} target="_blank" rel="noreferrer" title="View project repository"><span className="strike-text">Visit GitHub</span> ↗</a>}
+                {destination?.live ? <a className="project-live mono" href={destination.live} target="_blank" rel="noreferrer">Live <span aria-hidden="true">↗</span></a> : <button className="project-live mono" type="button" disabled title={project.liveLabel ?? 'A verified public live URL has not been provided'}>Live <span className="live-unavailable">{project.liveLabel ?? 'Unavailable'}</span></button>}
               </div>
+              {project.demoNote && <p className="project-demo-note mono project-reveal">{project.demoNote}</p>}
               <details className="project-more"><summary className="mono">Architecture &amp; contribution</summary><ul>{project.architecture.map(note=><li key={note}>{note}</li>)}</ul></details>
             </div>
             <div className="project-scene-wrap">

@@ -30,11 +30,12 @@ export function ExperienceEducation() {
         <div className="record-section-heading"><p className="mono">01 / IN PRACTICE</p><h3 id="experience-title">Experience<span>.</span></h3></div>
         <div className="record-route" aria-hidden="true"><span className="record-route-fill"/></div>
         <ol className="record-list career-list">
-          {experience.map(({name,role,description},index)=><li key={name} className="record-entry career-entry">
-            <div className="career-entry-top"><span className="career-stamp mono" aria-hidden="true">{practices[index][0]}</span><span className="mono">{practices[index][1]}</span><span className="record-number mono">0{index+1}</span></div>
+          {experience.map(({name,role,period,description,outcome},index)=><li key={name} className="record-entry career-entry">
+            <div className="career-entry-top"><span className="career-stamp mono" aria-hidden="true">{practices[index][0]}</span><span className="mono">{practices[index][1]} · {period}</span><span className="record-number mono">0{index+1}</span></div>
             <h4 className="record-company">{name}</h4>
             <p className="record-role">{role}</p>
             <p className="record-description">{description}</p>
+            <p className="record-outcome mono"><span>Outcome:</span> {outcome}</p>
             <span className="record-entry-rule" aria-hidden="true"/>
           </li>)}
         </ol>

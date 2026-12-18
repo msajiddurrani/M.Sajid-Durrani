@@ -53,7 +53,7 @@
 
 /* A clean editorial frame replaces the tilted, stacked project plates. */
 .project-object-number { top: -29px; right: 0; transform: none; font: 500 .68rem/1 var(--mono); letter-spacing: .08em; color: var(--project-quiet); -webkit-text-stroke: 0; opacity: 1; }
-.project-screen .project-object-plate { aspect-ratio: 1.35; border-radius: 10px; border: 1px solid var(--project-rule); transform: none; box-shadow: 0 16px 35px #00000010; padding: 22px; background: url('./assets/grain.svg'),var(--figure-bg); }
+.project-screen .project-object-plate { aspect-ratio: 1.35; border-radius: 10px; border: 1px solid var(--project-rule); transform: none; box-shadow: 0 16px 35px #00000010; padding: 22px; background: url('./assets/grain-tile.png'),var(--figure-bg); }
 .project-composition { gap: clamp(26px, 5vw, 74px); }
 .project-intro { padding-block: 15px; }
 .project-visit { border: 1px solid var(--project-rule); padding: 9px 15px; }

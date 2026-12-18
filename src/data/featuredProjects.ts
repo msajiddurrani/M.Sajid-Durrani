@@ -16,6 +16,7 @@ export const featuredProjects: Project[] = [
   {
     id:'vangaurd', name:'Vanguard Athletic Lab', category:'Fitness technology / Diet & training tools',
     context:'An athletic workspace bringing calorie and macro tools, structured training and AI-assisted diagnostics together.',
+    demoNote:'Demo login (sign-in required): Email: [ADD DEMO EMAIL] · Password: [ADD DEMO PASSWORD] · Inside preview: [ADD SCREENSHOTS / VIDEO]',
     architecture:[
       'Dedicated calculator, exercise-library and academy routes support diet and workout planning.',
       'Firebase authentication connects protected athlete workspace and academy experiences.',
@@ -24,8 +25,10 @@ export const featuredProjects: Project[] = [
     stack:[{tech:'Next.js',source:'R'},{tech:'TypeScript',source:'R'},{tech:'Firebase',source:'R'},{tech:'Motion',source:'R'},{tech:'Gemini API',source:'R'}],
   },
   {
-    id:'sop-voice', name:'SOP Forge', category:'Enterprise AI / Voice triage',
-    context:'A voice-triage engine that interprets employee calls and routes intent to the relevant enterprise department.',
+    id:'sop-voice', name:'SOP Forge', category:'Applied AI / Voice triage',
+    context:'A voice-triage engine that interprets employee calls and routes intent to the relevant internal department.',
+    demoNote:'Voice backend currently offline — full source is on GitHub. Recorded walkthrough / screenshots: [ADD DEMO VIDEO OR SCREENSHOTS]',
+    liveLabel:'Backend Offline',
     architecture:[
       'A Next.js dashboard streams audio over WebSockets to a separate FastAPI service.',
       'Groq-based intent routing and ElevenLabs speech output support the conversational workflow.',
@@ -36,6 +39,7 @@ export const featuredProjects: Project[] = [
   {
     id:'axiom-crm', name:'Axiom CRM', category:'SaaS / Customer relationship management',
     context:'A connected sales workspace for contacts, deal pipelines, interactions and tasks.',
+    demoNote:'Demo login (sign-in required): Email: [ADD DEMO EMAIL] · Password: [ADD DEMO PASSWORD] · Inside preview: [ADD SCREENSHOTS / VIDEO]',
     architecture:[
       'Firebase Authentication and Google sign-in protect access to the sales workspace.',
       'Firestore listeners synchronize contacts, deals, interactions and tasks in real time.',
@@ -44,8 +48,9 @@ export const featuredProjects: Project[] = [
     stack:[{tech:'React',source:'R'},{tech:'TypeScript',source:'R'},{tech:'Vite',source:'R'},{tech:'Firebase',source:'R'},{tech:'Tailwind CSS',source:'R'},{tech:'Motion',source:'R'}],
   },
   {
-    id:'creamy', name:'Creamy', category:'Commerce / Artisanal ice cream',
-    context:'A playful storefront for exploring flavors, building a signature tub and managing a shopping bag.',
+    id:'creamy', name:'Creamy', category:'Concept project · Commerce / Artisanal ice cream',
+    context:'A concept storefront for exploring flavors, building a signature tub and managing a shopping bag.',
+    demoNote:'Concept project: storefront ratings, review counts (e.g., 12,480 reviews / 4.9★) and product listings are sample demo content.',
     architecture:[
       'A flavor customizer combines bases, swirls, toppings, drizzle and tub sizes with price calculation.',
       'Product discovery and a shared cart drawer support standard and custom selections.',

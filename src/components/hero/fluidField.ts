@@ -63,13 +63,15 @@ export function fragmentPath(progress: number, time: number) {
 }
 
 const levels = [.23, .295, .355, .412, .465, .521, .59, .66, .73]
-const edges = [[0, 1], [1, 2], [2, 3], [3, 0]]
-const corners = [[0, 0], [1, 0], [1, 1], [0, 1]]
+
+let fieldBuffer = new Float32Array(0)
 
 function drawContours(ctx: CanvasRenderingContext2D, width: number, height: number, time: number, pointer: Point, strength: number, heroWaves: boolean) {
   const columns = width < 680 ? 32 : 56, rows = width < 680 ? 38 : 35
   const stride = columns + 1
-  const values = new Float32Array(stride * (rows + 1))
+  const needed = stride * (rows + 1)
+  if (fieldBuffer.length < needed) fieldBuffer = new Float32Array(needed)
+  const values = fieldBuffer
   const aspect = Math.min(1.55, width / height)
   const dx = width / columns, dy = height / rows
   for (let j = 0; j <= rows; j++) {
@@ -86,33 +88,54 @@ function drawContours(ctx: CanvasRenderingContext2D, width: number, height: numb
   ctx.clearRect(0, 0, width, height)
   ctx.lineWidth = .85
   ctx.lineCap = 'round'
+  const capacity = (rows + 1) * columns + rows * stride + 1
+  const hits: number[] = []
   for (const [index, level] of levels.entries()) {
     const points = new Map<number, Point>()
     const neighbors = new Map<number, number[]>()
-    const capacity = (rows + 1) * columns + rows * stride + 1
     const visited = new Set<number>()
     const edgeKey = (a: number, b: number) => Math.min(a, b) * capacity + Math.max(a, b)
 
     for (let y = 0; y < rows; y++) {
+      const rowOffset = y * stride
+      const nextRowOffset = rowOffset + stride
       for (let x = 0; x < columns; x++) {
-        const i = y * stride + x
-        const quad = [values[i], values[i + 1], values[i + stride + 1], values[i + stride]]
-        if (quad.every(v => v < level) || quad.every(v => v >= level)) continue
-        const ids = [y * columns + x, (rows + 1) * columns + y * stride + x + 1,
-          (y + 1) * columns + x, (rows + 1) * columns + y * stride + x]
-        const hits: number[] = []
-        for (const [edge, [a, b]] of edges.entries()) {
-          if ((quad[a] >= level) === (quad[b] >= level)) continue
-          const f = (level - quad[a]) / (quad[b] - quad[a])
-          const id = ids[edge]
-          points.set(id, { x: (x + mix(corners[a][0], corners[b][0], f)) * dx, y: (y + mix(corners[a][1], corners[b][1], f)) * dy })
+        const q0 = values[rowOffset + x]
+        const q1 = values[rowOffset + x + 1]
+        const q2 = values[nextRowOffset + x + 1]
+        const q3 = values[nextRowOffset + x]
+        const b0 = q0 >= level, b1 = q1 >= level, b2 = q2 >= level, b3 = q3 >= level
+        if ((b0 === b1) && (b1 === b2) && (b2 === b3)) continue
+        hits.length = 0
+        if (b0 !== b1) {
+          const id = y * columns + x
+          points.set(id, { x: (x + (level - q0) / (q1 - q0)) * dx, y: y * dy })
           hits.push(id)
         }
-        if (hits.length === 4 && (quad.reduce((a, b) => a + b, 0) / 4 >= level) === (quad[0] >= level)) hits.push(hits.shift()!)
+        if (b1 !== b2) {
+          const id = (rows + 1) * columns + rowOffset + x + 1
+          points.set(id, { x: (x + 1) * dx, y: (y + (level - q1) / (q2 - q1)) * dy })
+          hits.push(id)
+        }
+        if (b2 !== b3) {
+          const id = (y + 1) * columns + x
+          points.set(id, { x: (x + 1 - (level - q2) / (q3 - q2)) * dx, y: (y + 1) * dy })
+          hits.push(id)
+        }
+        if (b3 !== b0) {
+          const id = (rows + 1) * columns + rowOffset + x
+          points.set(id, { x: x * dx, y: (y + 1 - (level - q3) / (q0 - q3)) * dy })
+          hits.push(id)
+        }
+        if (hits.length === 4 && ((q0 + q1 + q2 + q3) * .25 >= level) === b0) hits.push(hits.shift()!)
         for (let j = 0; j + 1 < hits.length; j += 2) {
           const a = hits[j], b = hits[j + 1]
-          neighbors.set(a, [...(neighbors.get(a) ?? []), b])
-          neighbors.set(b, [...(neighbors.get(b) ?? []), a])
+          let listA = neighbors.get(a)
+          if (!listA) { listA = []; neighbors.set(a, listA) }
+          listA.push(b)
+          let listB = neighbors.get(b)
+          if (!listB) { listB = []; neighbors.set(b, listB) }
+          listB.push(a)
         }
       }
     }
@@ -188,7 +211,8 @@ export function createHeroField(hero: HTMLElement) {
     pointer.x = mix(pointer.x, target.x, .10)
     pointer.y = mix(pointer.y, target.y, .10)
     strength = mix(strength, nearby ? 1 : 0, .085)
-    if (now - paint >= (width < 680 ? 43 : 32)) {
+    const interval = width < 680 ? 43 : (nearby || strength > .02) ? 16 : 32
+    if (now - paint >= interval) {
       render()
       paint = now
     }

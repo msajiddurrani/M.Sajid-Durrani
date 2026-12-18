@@ -104,7 +104,7 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: url('./assets/grain.svg'), radial-gradient(ellipse at 50% 46%, #f2f0eb0e, transparent 66%);
+  background: url('./assets/grain-tile.png') 0 0 / 176px 176px, radial-gradient(ellipse at 50% 46%, #f2f0eb0e, transparent 66%);
 }
 .hero-contours {
   position: absolute;
@@ -172,6 +172,7 @@
   width: min(calc(100vw - 14px), 70svh, 760px);
   aspect-ratio: 1122 / 1402;
   transform: translateY(var(--hero-drop)) scale(var(--hero-scale));
+  will-change: transform;
 }
 .portrait-cutout {
   position: absolute;
